@@ -39,37 +39,16 @@ Instead of endlessly wondering what to wear or buying things you don't need, Twi
 **Making your existing wardrobe work smarter for you.**
 
 
-## ✨ The idea
-
-What if your wardrobe could do more than store clothes?
-
-**Twinish** turns your real-world closet into an intelligent styling companion. It understands your clothing items, discovers combinations, learns from what you actually wear, and helps you make better fashion and purchasing decisions.
-
-Instead of endlessly wondering what to wear or buying things you don't need, Twinish helps you get more out of what you already own.
-
-From AI-generated outfit recommendations to virtual try-ons, wardrobe analytics, and personalized shopping verdicts, everything revolves around one idea:
-
-**Making your existing wardrobe work smarter for you.**
-
----
-
 ## 💫 What can you do with Twinish?
-
-\<table>
-\<tr>
-\<td width="50%" valign="top">
 
 ### 👚 AI-powered styling
 
-Generate personalized, weather-aware outfit recommendations using your actual wardrobe.
+Your personal AI stylist, powered by your actual wardrobe.
 
 - AI-generated daily outfit decks
-- Weather-aware styling context
+- Weather-aware outfit recommendations
 - Outfit shuffling and discovery
 - Shareable, deep-linkable outfit pages
-
-\</td>
-\<td width="50%" valign="top">
 
 ### 📸 Intelligent closet
 
@@ -77,55 +56,39 @@ Turn clothing photos into structured, searchable wardrobe items.
 
 - AI-powered image tagging
 - Clothing attribute extraction
-- Semantic embeddings
-- Cached image processing
-
-\</td>
-\</tr>
-\<tr>
-\<td width="50%" valign="top">
+- Semantic embeddings for wardrobe retrieval
+- Cached image processing to avoid redundant AI calls
 
 ### 📅 Weekly outfit planner
 
-Plan your outfits ahead of time and organize your wardrobe around your schedule.
+Take the guesswork out of getting dressed.
 
 - Assign outfits to specific days
 - Persistent server-side planning
-- Shared recommendations across app surfaces
-
-\</td>
-\<td width="50%" valign="top">
+- Shared recommendation context across app surfaces
 
 ### 🔥 Wear tracking & challenges
 
-Make wardrobe usage measurable and engaging.
+Make your wardrobe more engaging while understanding your actual wearing habits.
 
 - One-tap outfit logging
-- Automatic daily suggestions
+- Automatic daily outfit suggestions
 - Personalized wardrobe challenges
 - Streak tracking and progress celebrations
 - Outfit ratings and wear history
 
-\</td>
-\</tr>
-\<tr>
-\<td width="50%" valign="top">
-
 ### 💰 Cost-per-wear analytics
 
-Understand the actual value of your clothing.
+Discover the real value of the clothes you own.
 
 - Individual item cost-per-wear
-- Wardrobe-wide average
+- Wardrobe-wide average cost-per-wear
 - Price tracking and bulk price updates
 - Wear-based value projections
 
-\</td>
-\<td width="50%" valign="top">
-
 ### 🛍️ AI shopping assistant
 
-Before purchasing something new, let your wardrobe weigh in.
+**Should I buy this?** Let your existing wardrobe help you decide.
 
 A tool-using AI agent evaluates:
 
@@ -135,23 +98,14 @@ A tool-using AI agent evaluates:
 - Cost-per-wear projections
 - Your wardrobe's actual spending patterns
 
-\</td>
-\</tr>
-\<tr>
-\<td colspan="2" valign="top">
-
 ### 🪞 Virtual fitting room
 
-Experiment with outfits before wearing them through AI-powered virtual try-on.
+See how new combinations could look with AI-powered virtual try-on.
 
 - IDM-VTON integration through Hugging Face Spaces
 - Sequential garment compositing
 - Live processing progress
 - Before-and-after visualization
-
-\</td>
-\</tr>
-\</table>
 
 ---
 
