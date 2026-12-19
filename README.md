@@ -2,15 +2,29 @@
 
 ### Your wardrobe, reimagined with AI.
 
-\<p align="center">   \<img width="180" alt="Twinish logo" src="[https://github.com/user-attachments/assets/c63629ab-69e7-4848-bf8c-b9f0a435989b](https://github.com/user-attachments/assets/c63629ab-69e7-4848-bf8c-b9f0a435989b)" /> \</p>
+<p align="center">
+  <img width="180" alt="Twinish logo" src="https://github.com/user-attachments/assets/c63629ab-69e7-4848-bf8c-b9f0a435989b" />
+</p>
 
-\<p align="center">   \<strong>Wear smarter. Discover more. Make every piece count.\</strong> \</p>
+<p align="center">
+  <strong>Wear smarter. Discover more. Make every piece count.</strong>
+  <br/>
+  An AI-powered wardrobe companion that transforms the clothes you already own into personalized outfits, meaningful insights, and smarter shopping decisions.
+</p>
 
-An AI-powered wardrobe companion that transforms the clothes you already own into personalized outfits, meaningful insights, and smarter shopping decisions.
+<p align="center">
+  <a href="https://twinish.akroutyosr.workers.dev/"><strong>🌐 Live Application</strong></a>
+  &nbsp; · &nbsp;
+  <a href="https://wardrobe-app-2.onrender.com/api/health"><strong>⚡ API Health</strong></a>
+</p>
 
-\<p align="center">   \<a href="[https://twinish.akroutyosr.workers.dev/](https://twinish.akroutyosr.workers.dev/)">\<strong>🌐 Live Application\</strong>\</a>   \&nbsp; · \&nbsp;   \<a href="[https://wardrobe-app-2.onrender.com/api/health](https://wardrobe-app-2.onrender.com/api/health)">\<strong>⚡ API Health\</strong>\</a> \</p>
-
-\<p align="center">   \<img src="[https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white](https://img.shields.io/badge/React-19-61DAFB?logo=react\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-009688?logo=fastapi\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Gemini-AI-8E75B2](https://img.shields.io/badge/Gemini-AI-8E75B2)" />   \<img src="[https://img.shields.io/badge/PostgreSQL-pgvector-4169E1?logo=postgresql&logoColor=white](https://img.shields.io/badge/PostgreSQL-pgvector-4169E1?logo=postgresql\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white](https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare\&logoColor=white)" /> \</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white" alt="React 19"/>
+  <img src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white" alt="FastAPI"/>
+  <img src="https://img.shields.io/badge/Gemini-AI-8E75B2" alt="Gemini"/>
+  <img src="https://img.shields.io/badge/PostgreSQL-pgvector-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL"/>
+  <img src="https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white" alt="Cloudflare"/>
+</p>
 
 ---
 
