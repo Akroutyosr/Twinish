@@ -13,9 +13,9 @@
 </p>
 
 <p align="center">
-  <a href="https://twinish.akroutyosr.workers.dev/"><strong>🌐 Live Application</strong></a>
+  <a href="https://twinish.akroutyosr.workers.dev/"><strong> Live Application</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://wardrobe-app-2.onrender.com/api/health"><strong>⚡ API Health</strong></a>
+  <a href="https://wardrobe-app-2.onrender.com/api/health"><strong> API Health</strong></a>
 </p>
 
 <p align="center">
