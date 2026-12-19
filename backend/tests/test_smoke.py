@@ -22,6 +22,18 @@ def test_health_ok(monkeypatch):
     body = res.json()
     assert body["status"] == "ok"
     assert body["items"] == 0
+    assert "photos_dir" not in body
+
+
+def test_health_hides_exception_details(monkeypatch):
+    def boom(*_a, **_k):
+        raise RuntimeError("secret db host")
+
+    monkeypatch.setattr(main, "list_items", boom)
+    res = TestClient(main.app).get("/api/health")
+    assert res.status_code == 200
+    body = res.json()
+    assert body == {"status": "error"}
 
 
 def test_frontend_critical_routes_registered():
@@ -55,3 +67,38 @@ def test_daily_budget_helper_is_lazy():
     from app.main import _DEFAULT_CAPS
 
     assert _DEFAULT_CAPS.get("upload", 50) > 0
+    assert _DEFAULT_CAPS.get("quiz", 0) > 0
+    assert _DEFAULT_CAPS.get("tryon", 0) > 0
+
+
+def test_demo_read_only_blocks_delete(monkeypatch):
+    monkeypatch.setenv("DEMO_READ_ONLY", "true")
+    monkeypatch.setattr(main, "delete_item", lambda _id: True)
+    res = TestClient(main.app).delete("/api/items/item-123")
+    assert res.status_code == 403
+
+
+def test_tryon_rejects_photo_outside_personal_dir():
+    res = TestClient(main.app).post(
+        "/api/fitting-room/tryon",
+        data={"outfit_id": "outfit-1", "photo_path": "../.env"},
+        headers={"x-device-id": "dev-test"},
+    )
+    assert res.status_code == 400
+
+
+def test_upload_rejects_non_image_file():
+    res = TestClient(main.app).post(
+        "/api/items/upload",
+        files={"upload": ("notes.txt", b"hello world", "text/plain")},
+    )
+    assert res.status_code == 400
+
+
+def test_upload_rejects_oversized_image(monkeypatch):
+    monkeypatch.setattr(main, "_MAX_UPLOAD_BYTES", 8)
+    res = TestClient(main.app).post(
+        "/api/items/upload",
+        files={"upload": ("big.png", b"123456789", "image/png")},
+    )
+    assert res.status_code == 413

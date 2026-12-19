@@ -12,7 +12,6 @@ Interactive docs: GET http://localhost:8000/docs
 """
 
 import os
-import shutil
 import threading
 from pathlib import Path
 from uuid import uuid4
@@ -95,7 +94,7 @@ class AddItemRequest(BaseModel):
     price: float | None = Field(default=None, ge=0, description="Optional purchase price")
     currency: str = "EUR"
 
-app = FastAPI(title="Digital Wardrobe Twin API", version="0.1.0")
+app = FastAPI(title="Twinish API", version="0.1.0")
 
 
 @app.exception_handler(psycopg.OperationalError)
@@ -193,32 +192,64 @@ def fitting_room_result(name: str) -> FileResponse:
     return FileResponse(path, media_type="image/png")
 
 
+_ALLOWED_IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".heic", ".heif"}
+_MAX_UPLOAD_BYTES = 10 * 1024 * 1024  # 10 MB
+
+
+def _demo_read_only() -> bool:
+    return os.environ.get("DEMO_READ_ONLY", "").strip().lower() in {"1", "true", "yes"}
+
+
+def _write_validated_image(upload: UploadFile, dest_dir: Path) -> Path:
+    """Validate image type/size and persist under a random filename."""
+    ext = Path(upload.filename or "upload.jpg").suffix.lower() or ".jpg"
+    content_type = (upload.content_type or "").lower()
+    if not content_type.startswith("image/") and ext not in _ALLOWED_IMAGE_EXTS:
+        raise HTTPException(status_code=400, detail="Only image uploads are supported.")
+    if ext not in _ALLOWED_IMAGE_EXTS:
+        ext = ".jpg"
+
+    filename = f"{uuid4().hex}{ext}"
+    dest = dest_dir / filename
+    written = 0
+    try:
+        with dest.open("wb") as out:
+            while True:
+                chunk = upload.file.read(1 << 16)
+                if not chunk:
+                    break
+                written += len(chunk)
+                if written > _MAX_UPLOAD_BYTES:
+                    raise HTTPException(
+                        status_code=413,
+                        detail="Image is too large (max 10 MB).",
+                    )
+                out.write(chunk)
+    except Exception:
+        dest.unlink(missing_ok=True)
+        raise
+    return dest
+
+
 def _save_upload(upload: UploadFile) -> str:
     """Persist an uploaded photo into the photos dir and return its path."""
-    safe = Path(upload.filename or "upload.jpg").name
-    dest = PHOTO_DIR / safe
-    with dest.open("wb") as out:
-        shutil.copyfileobj(upload.file, out)
-    return str(dest)
+    return str(_write_validated_image(upload, PHOTO_DIR))
 
 
 def _save_personal_upload(upload: UploadFile) -> str:
     """Separate from _save_upload() (wardrobe items) -- this directory is
     gitignored and never committed, since these are face/body photos."""
-    ext = Path(upload.filename or "upload.jpg").suffix or ".jpg"
-    filename = f"{uuid4().hex}{ext}"
-    dest = PERSONAL_PHOTOS_DIR / filename
-    with dest.open("wb") as out:
-        shutil.copyfileobj(upload.file, out)
-    return f"data/personal_uploads/{filename}"
+    dest = _write_validated_image(upload, PERSONAL_PHOTOS_DIR)
+    return f"data/personal_uploads/{dest.name}"
 
 
 # --- AI budget guardrails -------------------------------------------------------
 #
 # Expensive endpoints meter themselves against per-day caps (UTC). Caps are
-# env-overridable: USAGE_CAP_UPLOAD / USAGE_CAP_BUY / USAGE_CAP_GENERATE.
+# env-overridable: USAGE_CAP_UPLOAD / USAGE_CAP_BUY / USAGE_CAP_GENERATE /
+# USAGE_CAP_QUIZ / USAGE_CAP_TRYON.
 
-_DEFAULT_CAPS = {"upload": 80, "buy": 25, "generate": 40}
+_DEFAULT_CAPS = {"upload": 80, "buy": 25, "generate": 40, "quiz": 30, "tryon": 15}
 
 
 def _file_hash(path: str) -> str:
@@ -260,13 +291,12 @@ def _tag_photo_cached(image_path: str) -> dict:
 def health() -> dict:
     try:
         item_count = len(list_items())
-    except Exception as exc:  # pragma: no cover - defensive
-        return {"status": "error", "detail": str(exc)}
+    except Exception:  # pragma: no cover - defensive
+        return {"status": "error"}
     return {
         "status": "ok",
         "service": "wardrobe-backend",
         "items": item_count,
-        "photos_dir": str(PHOTO_DIR),
     }
 
 
@@ -367,6 +397,11 @@ def api_item_cpw(item_id: str) -> dict:
 
 @app.delete("/api/items/{item_id}")
 def api_delete_item(item_id: str) -> dict:
+    if _demo_read_only():
+        raise HTTPException(
+            status_code=403,
+            detail="Deleting items is disabled in the public demo.",
+        )
     if not delete_item(item_id):
         raise HTTPException(status_code=404, detail=f"No item with id {item_id}")
     return {"status": "deleted", "item_id": item_id}
@@ -513,6 +548,7 @@ def api_quiz_analyze(req: QuizSubmission) -> dict:
     """Combine quiz answers + wardrobe DNA into a named style personality
     with axis scores, strengths/gaps and 3 prioritized shopping
     recommendations."""
+    _enforce_daily_cap("quiz")
     dna = get_wardrobe_dna()
     result = analyze_quiz(req.answers, dna)
     # Persist preference signal (reuses existing table)
@@ -675,7 +711,7 @@ async def api_upload_item(upload: UploadFile = File(...)) -> dict:
 
 @app.post("/api/items")
 def api_add_item(req: AddItemRequest) -> dict:
-    """Save a reviewed, tagged item to the wardrobe (SQLite + Chroma)."""
+    """Save a reviewed, tagged item to the wardrobe (Postgres + pgvector)."""
     saved = ingest_item(req.image_path, req.tags.model_dump())
     if req.price is not None:
         set_item_price(saved["id"], req.price, req.currency)
@@ -814,17 +850,29 @@ def api_start_tryon(
     photo_path: str = Form(...),  # from either fresh upload or the saved-photo endpoint
     x_device_id: str = Header(...),
 ):
+    resolved_photo = _resolve_path(photo_path).resolve()
+    personal_root = PERSONAL_PHOTOS_DIR.resolve()
+    if personal_root not in resolved_photo.parents:
+        raise HTTPException(status_code=400, detail="Invalid fitting room photo path.")
+    if not resolved_photo.is_file():
+        raise HTTPException(status_code=404, detail="Fitting room photo not found.")
+
     outfit = get_generated_outfit(outfit_id)
     if outfit is None:
-        raise HTTPException(404, "Outfit not found")
+        raise HTTPException(status_code=404, detail="Outfit not found")
 
     items = [get_item(i) for i in outfit["item_ids"] if get_item(i) is not None]
     garment_items = [i for i in items if i["category"] in GARMENT_CATEGORIES]
     if not garment_items:
-        raise HTTPException(400, "This outfit has no items IDM-VTON can composite")
+        raise HTTPException(status_code=400, detail="This outfit has no items IDM-VTON can composite")
 
+    _enforce_daily_cap("tryon")
+
+    canonical_photo_path = (
+        f"data/personal_uploads/{resolved_photo.relative_to(personal_root).as_posix()}"
+    )
     session_id = create_tryon_session(
-        x_device_id, photo_path, outfit_id, total_steps=len(garment_items)
+        x_device_id, canonical_photo_path, outfit_id, total_steps=len(garment_items)
     )
 
     # The pipeline is slow (one model pass per garment) and the frontend polls
@@ -832,7 +880,7 @@ def api_start_tryon(
     # session id is handed back — never block the POST for the whole run.
     thread = threading.Thread(
         target=_run_try_on_pipeline,
-        args=(session_id, photo_path, garment_items),
+        args=(session_id, str(resolved_photo), garment_items),
         daemon=True,
     )
     thread.start()
