@@ -2,25 +2,28 @@
 
 ### Your wardrobe, reimagined with AI.
 
-\<p align="center">   \<img width="180" height="180" alt="Twinish logo" src="[https://github.com/user-attachments/assets/c63629ab-69e7-4848-bf8c-b9f0a435989b](https://github.com/user-attachments/assets/c63629ab-69e7-4848-bf8c-b9f0a435989b)" /> \</p>
+\<p align="center">   \<img width="180" alt="Twinish logo" src="[https://github.com/user-attachments/assets/c63629ab-69e7-4848-bf8c-b9f0a435989b](https://github.com/user-attachments/assets/c63629ab-69e7-4848-bf8c-b9f0a435989b)" /> \</p>
 
-\<p align="center">   \<strong>Wear smarter. Discover more. Make every piece count.\</strong>   \<br/>   An AI-powered wardrobe companion that transforms the clothes you already own into personalized outfits, meaningful insights, and smarter shopping decisions. \</p>
+\<p align="center">   \<strong>Wear smarter. Discover more. Make every piece count.\</strong> \</p>
 
-\<p align="center">
-&#x20; \<a href="[https://twinish.akroutyosr.workers.dev/](https://twinish.akroutyosr.workers.dev/)">\<strong>🌐 Explore the Live App\</strong>\</a>
-&#x20; \&nbsp; · \&nbsp;
-&#x20; \<a href="[https://wardrobe-app-2.onrender.com/api/health](https://wardrobe-app-2.onrender.com/api/health)">\<strong>⚡ API Health\</strong>\</a>
-\</p>
+An AI-powered wardrobe companion that transforms the clothes you already own into personalized outfits, meaningful insights, and smarter shopping decisions.
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white](https://img.shields.io/badge/React-19-61DAFB?logo=react\&logoColor=white)" alt="React 19"/>
-&#x20; \<img src="[https://img.shields.io/badge/Python-FastAPI-009688?logo=fastapi&logoColor=white](https://img.shields.io/badge/Python-FastAPI-009688?logo=fastapi\&logoColor=white)" alt="FastAPI"/>
-&#x20; \<img src="[https://img.shields.io/badge/AI-Gemini-8E75B2?logo=googlegemini&logoColor=white](https://img.shields.io/badge/AI-Gemini-8E75B2?logo=googlegemini\&logoColor=white)" alt="Gemini"/>
-&#x20; \<img src="[https://img.shields.io/badge/Database-PostgreSQL-4169E1?logo=postgresql&logoColor=white](https://img.shields.io/badge/Database-PostgreSQL-4169E1?logo=postgresql\&logoColor=white)" alt="PostgreSQL"/>
-&#x20; \<img src="[https://img.shields.io/badge/Deployment-Cloudflare-F38020?logo=cloudflare&logoColor=white](https://img.shields.io/badge/Deployment-Cloudflare-F38020?logo=cloudflare\&logoColor=white)" alt="Cloudflare"/>
-\</p>
+\<p align="center">   \<a href="[https://twinish.akroutyosr.workers.dev/](https://twinish.akroutyosr.workers.dev/)">\<strong>🌐 Live Application\</strong>\</a>   \&nbsp; · \&nbsp;   \<a href="[https://wardrobe-app-2.onrender.com/api/health](https://wardrobe-app-2.onrender.com/api/health)">\<strong>⚡ API Health\</strong>\</a> \</p>
+
+\<p align="center">   \<img src="[https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white](https://img.shields.io/badge/React-19-61DAFB?logo=react\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-009688?logo=fastapi\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Gemini-AI-8E75B2](https://img.shields.io/badge/Gemini-AI-8E75B2)" />   \<img src="[https://img.shields.io/badge/PostgreSQL-pgvector-4169E1?logo=postgresql&logoColor=white](https://img.shields.io/badge/PostgreSQL-pgvector-4169E1?logo=postgresql\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white](https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare\&logoColor=white)" /> \</p>
 
 ---
+
+## ✨ The idea
+
+What if your wardrobe could do more than store clothes?
+
+**Twinish** turns your real-world closet into an intelligent styling companion. It understands your clothing items, discovers combinations, learns from what you actually wear, and helps you make better fashion and purchasing decisions.
+
+Instead of endlessly wondering what to wear or buying things you don't need, Twinish helps you get more out of what you already own.
+
+**Making your existing wardrobe work smarter for you.**
+
 
 ## ✨ The idea
 
