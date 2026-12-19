@@ -32,10 +32,6 @@
 
 > **Before you click the live app:** The backend runs on Render's free tier (kept warm with a scheduled keepalive ping, though occasional cold starts may still take ~30–60s). Expensive AI endpoints (tagging, deck generation, shopping checks) have daily rate caps to prevent runaway API bills, and virtual try-on uses IDM-VTON on Hugging Face Spaces, so queue times vary.
 
-## Preview
-
-<!-- Drop 2–4 screenshots or a short GIF here (Home daily deck, Closet scrapbook spread, Should-I-Buy receipt, Fitting Room) -->
-*Screenshots & short demo GIF coming soon — drag and drop them right here in GitHub's editor before posting to Reddit.*
 
 ## What Twinish does
 
