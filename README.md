@@ -28,7 +28,7 @@
 
 ---
 
-## ✨ The idea
+## The idea
 
 What if your wardrobe could do more than store clothes?
 
@@ -39,9 +39,9 @@ Instead of endlessly wondering what to wear or buying things you don't need, Twi
 **Making your existing wardrobe work smarter for you.**
 
 
-## 💫 What can you do with Twinish?
+##  What can you do with Twinish?
 
-### 👚 AI-powered styling
+### AI-powered styling
 
 Your personal AI stylist, powered by your actual wardrobe.
 
@@ -50,7 +50,7 @@ Your personal AI stylist, powered by your actual wardrobe.
 - Outfit shuffling and discovery
 - Shareable, deep-linkable outfit pages
 
-### 📸 Intelligent closet
+### Intelligent closet
 
 Turn clothing photos into structured, searchable wardrobe items.
 
@@ -59,7 +59,7 @@ Turn clothing photos into structured, searchable wardrobe items.
 - Semantic embeddings for wardrobe retrieval
 - Cached image processing to avoid redundant AI calls
 
-### 📅 Weekly outfit planner
+### Weekly outfit planner
 
 Take the guesswork out of getting dressed.
 
@@ -67,7 +67,7 @@ Take the guesswork out of getting dressed.
 - Persistent server-side planning
 - Shared recommendation context across app surfaces
 
-### 🔥 Wear tracking & challenges
+###  Wear tracking & challenges
 
 Make your wardrobe more engaging while understanding your actual wearing habits.
 
@@ -77,7 +77,7 @@ Make your wardrobe more engaging while understanding your actual wearing habits.
 - Streak tracking and progress celebrations
 - Outfit ratings and wear history
 
-### 💰 Cost-per-wear analytics
+###  Cost-per-wear analytics
 
 Discover the real value of the clothes you own.
 
@@ -86,7 +86,7 @@ Discover the real value of the clothes you own.
 - Price tracking and bulk price updates
 - Wear-based value projections
 
-### 🛍️ AI shopping assistant
+###  AI shopping assistant
 
 **Should I buy this?** Let your existing wardrobe help you decide.
 
@@ -109,7 +109,7 @@ See how new combinations could look with AI-powered virtual try-on.
 
 ---
 
-## 🧠 How it works
+##  How it works
 
 Twinish combines a modern web application, a Python API, a vector-enabled database, and multiple AI-powered pipelines.
 
@@ -209,7 +209,7 @@ GitHub Actions runs linting, type checking, production builds, and credential-fr
 
 ---
 
-## 🛠️ Technology stack
+##  Technology stack
 
 | Layer               | Technologies                                              |
 | ------------------- | --------------------------------------------------------- |
@@ -227,7 +227,7 @@ GitHub Actions runs linting, type checking, production builds, and credential-fr
 
 ---
 
-## 📁 Project structure
+##  Project structure
 
 ```text
 Twinish/
@@ -257,7 +257,7 @@ Twinish/
 
 ---
 
-## 🚀 Getting started
+##  Getting started
 
 Want to run Twinish locally or explore its implementation? Follow the steps below.
 
@@ -368,7 +368,7 @@ For the authoritative endpoint definitions and request schemas, see `backend/app
 
 ---
 
-## 📚 Documentation
+##  Documentation
 
 | Document                               | Description                                                          |
 | -------------------------------------- | -------------------------------------------------------------------- |
@@ -377,7 +377,7 @@ For the authoritative endpoint definitions and request schemas, see `backend/app
 
 ---
 
-## 🌱 What's next?
+##  What's next?
 
 Twinish is an evolving project, with room to expand across personalized recommendations, wardrobe intelligence, and AI-powered fashion experiences.
 
