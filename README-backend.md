@@ -3,7 +3,7 @@
 The foundation of the project: **photo in → validated, structured tags out**.
 Everything else (outfit generation, the shopping agent) builds on the tagging
 pipeline. This doc walks through the core CLI/Eval flows. For setup, the full
-API surface, and the virtual fitting room, see the root `README.md`.
+API surface, and the virtual fitting room, see the root [`README.md`](README.md).
 
 All commands run from `backend/`.
 
@@ -72,6 +72,10 @@ your eval set (see below).
 Re-run this eval every time you touch `TAGGING_SYSTEM_PROMPT` or the schema
 in `app/tagging/schema.py` — it's the only way to know whether a prompt
 change actually helped or just felt like it should.
+
+Other eval scripts in `app/eval/`:
+- `python -m app.eval.eval_outfits` — outfit generation evaluation
+- `python -m app.eval.eval_agent` — shopping agent evaluation
 
 ## What's deliberately not automated
 

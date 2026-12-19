@@ -1,4 +1,4 @@
-# Digital Wardrobe Twin:  Master Project Plan
+# Twinish (Digital Wardrobe Twin): Master Project Plan
 ### Owned reference document. Update this as decisions get made, treated as the single source of truth for vision, scope, and technical direction.
 
 ---
@@ -13,7 +13,7 @@ A personal app that turns your closet into a digital twin: every item tagged and
 
 ---
 
-## 2. Feature catalog:
+## 2. Feature catalog
 
 Organized by module, with a priority tier so scope creep has somewhere honest to go instead of derailing the current phase.
 
@@ -86,13 +86,16 @@ This is the throughline of the whole project — every feature routes through a 
 
 ## 4. Architecture & stack
 
-### 4.1 Current stack (Phase 1, in progress)
-- **Vision/tagging model:** Gemini (`google-genai` SDK), model name resolved dynamically via `list_models.py` rather than hardcoded — free-tier model IDs have shifted multiple times already this year (2.5 → 3.x families), so this is a standing practice, not a one-time fix.
+### 4.1 Current stack (deployed)
+- **Frontend:** TanStack Start (React 19, TanStack Router, TanStack Query, Tailwind CSS v4), SSR deployed on Cloudflare Workers.
+- **Backend:** FastAPI (`backend/app/main.py`) on Render, `psycopg 3`, with `api_usage` metering and daily caps.
+- **Vision/tagging model:** Gemini (`google-genai` SDK), model name resolved via `GEMINI_MODEL` / `list_models.py` rather than hardcoded — free-tier model IDs have shifted multiple times, so this stays configurable.
 - **Schema/contract:** Pydantic `ClothingItem` model (`app/tagging/schema.py`) — the contract every later phase depends on.
-- **Storage (Phase 1):** flat JSON (`data/wardrobe.json`) — intentionally simple, replaced by SQLite + Chroma in Phase 2.
-- **Eval harness:** `app/eval/run_eval.py` — hand-labeled ground truth (`data/eval_set/ground_truth.json`), fuzzy matching for free-text fields, exact match for categorical fields, Jaccard overlap for seasons.
+- **Storage & retrieval:** Supabase PostgreSQL + `pgvector` (`all-MiniLM` embeddings, items, wear logs, outfits, planner, challenges, tag cache, and usage metering). Migrated from the original Phase 1 JSON and Phase 2 SQLite + Chroma setup.
+- **Virtual try-on:** IDM-VTON via Hugging Face Spaces (`backend/app/tryon/vton_client.py`).
+- **Eval harnesses:** `app/eval/run_eval.py` (tagging), `app/eval/eval_outfits.py` (outfit generation), and `app/eval/eval_agent.py` (shopping agent).
 
-### 4.2 Planned additions by phase
+### 4.2 Original phase roadmap (for context)
 | Phase | Adds |
 |---|---|
 | 2 | SQLite (structured fields) + Chroma (embeddings, local, zero infra) |
@@ -155,11 +158,11 @@ This section exists because we already hit real problems here — worth keeping 
 
 ## 7. Open questions to resolve as you go
 
-- Phase 6 (frontend wiring) verified end-to-end: outfit generation and the shopping agent both run through the REST API against the real 95-item wardrobe; frontend builds clean (`tsc --noEmit`, `eslint`, `vite build`). Next: mobile (React Native) or resume backend refinement — your call.
-- Quiz v2 manual QA: run the full 18-question flow against the live backend (deck builds from real photos, meter animates, analyze returns a personality, save-as-image produces a PNG, retake cadence behaves). Worth a real-device pass at 390/768/1024px before calling it shipped.
-- Real wardrobe photos vs. continued Pinterest-sourced testing — pick a point to switch over before the eval set is treated as final.
-- Supabase migration: stay local-only, or move to hosted once Phase 6 (frontend) makes multi-device access desirable?
+- Mobile app (React Native) vs. continued web/backend refinement.
+- Quiz v2 manual QA: run the full 18-question flow against the live backend (deck builds from real photos, meter animates, analyze returns a personality, save-as-image produces a PNG, retake cadence behaves) at 390/768/1024px.
+- Real wardrobe photos vs. continued internet-sourced testing — pick a point to switch over before the eval set is treated as final.
 - Fine-tuning stretch goal (Phase 7): worth pursuing only if zero-shot accuracy plateaus below a level you're satisfied with after prompt iteration — don't reach for it prematurely.
+- IDM-VTON mirror failover & `HF_TOKEN` handling for higher reliability on virtual try-on.
 
 ---
 
