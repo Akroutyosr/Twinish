@@ -1,7 +1,7 @@
 # Twinish
 
 <p align="center">
-  <img width="180" alt="Twinish logo" src="https://github.com/user-attachments/assets/c63629ab-69e7-4848-bf8c-b9f0a435989b" />
+  <img width="180" alt="twinish2" src="https://github.com/user-attachments/assets/f5b17a0b-5e8d-4572-bf41-45057b639e8e" />
 </p>
 
 <p align="center">
